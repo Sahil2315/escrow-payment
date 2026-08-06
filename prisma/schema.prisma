@@ -1,0 +1,44 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Account {
+  id                   String        @id @default(cuid())
+  holdername           String
+  type                 String
+  balance              Float
+  sentTransactions     Transaction[] @relation("Sender")
+  receivedTransactions Transaction[] @relation("Receiver")
+  credentials Credentials? @relation("Credentials")
+}
+
+model Transaction {
+  id     String @id @default(cuid())
+  amount Float
+  status String
+
+  senderId String
+  sender   Account @relation("Sender", fields: [senderId], references: [id])
+
+  receiverId String
+  receiver   Account @relation("Receiver", fields: [receiverId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model Credentials{
+  accountId String @unique
+  account Account @relation("Credentials", fields: [accountId], references: [id])
+  username String @unique
+  password String 
+}
