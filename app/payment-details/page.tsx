@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 
 export default function TestPayment() {
   let router = useRouter();
-  const [payment, setPayment] = useState<Payment | null>(null);
+  const [payment, setPayment] = useState<any>(null);
 
   useEffect(() => {
     const paymentString = sessionStorage.getItem("payment");
@@ -122,9 +122,9 @@ export default function TestPayment() {
             </div>
 
             <div className="space-y-5 rounded-2xl border border-slate-200 p-6">
-              <Detail label="Sender" value={payment.senderId} />
+              <Detail label="Sender" value={payment.sender} />
 
-              <Detail label="Receiver" value={payment.receiverId} />
+              <Detail label="Receiver" value={payment.receiver} />
 
               <Detail label="Amount" value={`₹${payment.amount}`} highlight />
 

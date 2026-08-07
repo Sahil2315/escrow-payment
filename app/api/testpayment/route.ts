@@ -1,6 +1,5 @@
 import { prisma } from "@/prisma/prisma";
 import { NextResponse } from "next/server";
-import { Payment } from "../../types";
 
 export async function GET() {
   const tst1 = await prisma.account.update({
@@ -31,7 +30,7 @@ export async function GET() {
       status: "Completed",
     },
   });
-  return NextResponse.json<Payment>({
+  return NextResponse.json({
     receiver: tst1.holdername,
     sender: tst2.holdername,
     amount: 100,

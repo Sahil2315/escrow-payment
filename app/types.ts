@@ -1,12 +1,9 @@
 
 export type Payment = {
     amount: number,
-    senderId: string,
-    receiverId: string,
+    sender: string,
+    receiver: string,
     transactionId: string,
     status: string,
-    offerId: number,
-    contractId: number,
-    token: string
 }
 
