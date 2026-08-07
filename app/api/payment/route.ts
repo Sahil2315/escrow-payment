@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  return NextResponse.json<Payment>({
+  return NextResponse.json({
     receiver: receiver.holdername,
     sender: sender.holdername,
     amount: body.amount,

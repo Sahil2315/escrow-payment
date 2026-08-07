@@ -7,7 +7,15 @@ import { useRouter } from "next/navigation";
 
 export default function TestPayment() {
   let router = useRouter();
-  const payment = JSON.parse(sessionStorage.getItem("payment") as string);
+  const [payment, setPayment] = useState<Payment | null>(null);
+
+  useEffect(() => {
+    const paymentString = sessionStorage.getItem("payment");
+
+    if (paymentString) {
+      setPayment(JSON.parse(paymentString));
+    }
+  }, []);
 
   const init = async () => {
     const request = await fetch("/api/payment", {
@@ -16,12 +24,12 @@ export default function TestPayment() {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        senderId: payment.senderId,
-        receiverId: payment.receiverId,
-        amount: payment.amount,
-        offerId: payment.offerId,
-        contractId: payment.contractId,
-        token: payment.token,
+        senderId: payment?.senderId,
+        receiverId: payment?.receiverId,
+        amount: payment?.amount,
+        offerId: payment?.offerId,
+        contractId: payment?.contractId,
+        token: payment?.token,
       }),
     });
 
